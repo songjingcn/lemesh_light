@@ -88,10 +88,25 @@ Home Assistant 自定义集成：通过**纯本地 miIO/MIoT 协议**控制 LeMe
 
 ## 已知限制
 
-- 情景模式（`siid 2 / piid 5`）目前只读取状态，未生成 `select` 实体；
 - 起夜灯、唤醒/助眠、遥控器配对等高级功能未实现；
 - 这是色温灯，`siid 2 / piid 4` 的 RGB 字段虽然可读，但实际照射效果取决于色温与亮度；
 - 设备 Wi‑Fi 信号弱时请求可能超时，建议在路由器上给灯设置静态 IP 或用 DHCP 绑定。
+
+## 更新日志
+
+### 1.1.1
+
+- 修复启动报错 `AttributeError: 'int' object has no attribute 'total_seconds'`：
+  `DEFAULT_SCAN_INTERVAL` 由整数 `20` 改为 `timedelta(seconds=20)`，符合
+  `DataUpdateCoordinator.update_interval` 的类型要求，多台设备可正常添加。
+
+### 1.1.0
+
+- 新增 `select` 情景模式实体（`siid 2 / piid 5`）。
+
+### 1.0.0
+
+- 首个版本：`light` 开关、亮度、色温。
 
 ## 许可
 

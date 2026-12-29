@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -13,6 +14,15 @@ from .miio_core import MiioError, MiioLocal
 _LOGGER = logging.getLogger(__name__)
 
 
+def _as_timedelta(value) -> timedelta:
+    """Return a timedelta; tolerate a bare number of seconds for safety."""
+    if isinstance(value, timedelta):
+        return value
+    if isinstance(value, (int, float)):
+        return timedelta(seconds=value)
+    raise TypeError(f"update_interval must be a timedelta, got {type(value).__name__}")
+
+
 class LeMeshCoordinator(DataUpdateCoordinator[dict]):
     """Poll a single LeMesh light over the local miIO protocol."""
 
@@ -21,7 +31,7 @@ class LeMeshCoordinator(DataUpdateCoordinator[dict]):
             hass,
             _LOGGER,
             name=f"{DOMAIN} {ip}",
-            update_interval=DEFAULT_SCAN_INTERVAL,
+            update_interval=_as_timedelta(DEFAULT_SCAN_INTERVAL),
         )
         self.ip = ip
         self.token = token

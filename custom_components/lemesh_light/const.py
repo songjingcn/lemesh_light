@@ -1,9 +1,14 @@
 """Constants for the LeMesh Light integration."""
 
+from datetime import timedelta
+
 DOMAIN = "lemesh_light"
 MANUFACTURER = "LeMesh"
 DEFAULT_NAME = "LeMesh 灯"
-DEFAULT_SCAN_INTERVAL = 20
+# DataUpdateCoordinator.update_interval takes a timedelta, not a number of
+# seconds. Passing an int raises AttributeError on int.total_seconds().
+SCAN_INTERVAL_SECONDS = 20
+DEFAULT_SCAN_INTERVAL = timedelta(seconds=SCAN_INTERVAL_SECONDS)
 DEFAULT_TIMEOUT = 8
 
 CONF_IP = "ip"
