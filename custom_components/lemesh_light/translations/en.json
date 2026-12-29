@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a LeMesh light",
+        "description": "Enter the lamp's LAN IP address and its 32-character miIO token. The device must be on the same subnet as Home Assistant and already paired in the Mi Home app.",
+        "data": {
+          "ip_address": "IP address",
+          "token": "miIO token",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_reach": "Cannot reach the device. Check the IP, that the lamp is powered and online, and that UDP 54321 is not blocked.",
+      "invalid_auth": "Token rejected by the device. It is usually stale and must be re-extracted.",
+      "invalid_token_format": "The token must be 32 hexadecimal characters.",
+      "unknown": "Unexpected error, check the logs."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  }
+}

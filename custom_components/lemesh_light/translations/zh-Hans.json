@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加 LeMesh 灯",
+        "description": "填写灯的局域网 IP 与 32 位 miIO token。设备必须与 Home Assistant 在同一网段，且已在米家 App 中绑定。",
+        "data": {
+          "ip_address": "IP 地址",
+          "token": "miIO Token",
+          "name": "名称"
+        }
+      }
+    },
+    "error": {
+      "cannot_reach": "无法连接设备：请确认 IP 正确、设备在线、本机与设备同网段且 54321/UDP 未被拦截。",
+      "invalid_auth": "token 校验失败：设备拒绝了请求，通常是 token 已失效，需要重新获取。",
+      "invalid_token_format": "token 必须是 32 位十六进制字符。",
+      "unknown": "未知错误，请查看日志。"
+    },
+    "abort": {
+      "already_configured": "该设备已添加。"
+    }
+  }
+}

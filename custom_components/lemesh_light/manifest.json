@@ -1,0 +1,12 @@
+{
+  "domain": "lemesh_light",
+  "name": "LeMesh Light",
+  "codeowners": ["@songjingcn"],
+  "config_flow": true,
+  "documentation": "https://github.com/songjingcn/lemesh_light",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/songjingcn/lemesh_light/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}
